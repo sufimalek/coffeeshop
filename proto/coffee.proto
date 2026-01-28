@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package coffeeshop;
+
+option go_package = "github.com/sufimalek/coffeeshop";
+
+service CoffeeService {
+  rpc CreateOrder(CreateOrderRequest) returns (OrderResponse);
+  rpc GetOrder(GetOrderRequest) returns (OrderResponse);
+  rpc ListOrders(Empty) returns (stream OrderResponse);
+}
+
+message CreateOrderRequest {
+  string coffee_type = 1;
+  int32 quantity = 2;
+}
+
+message GetOrderRequest {
+  string order_id = 1;
+}
+
+message OrderResponse {
+  string order_id = 1;
+  string coffee_type = 2;
+  int32 quantity = 3;
+  string status = 4;
+}
+
+message Empty {}
